@@ -23,6 +23,9 @@
     <nav>
       <a href="{{ url_for('lots.index') }}">Lots</a>
       {% if g.user %}
+        <a href="{{ url_for('parking.vehicles') }}">My vehicles</a>
+        <a href="{{ url_for('parking.permits') }}">My permits</a>
+        {% if g.user.role == 'admin' %}<a href="{{ url_for('parking.manage_lots') }}">Manage lots</a><a href="{{ url_for('parking.approvals') }}">Approve permits</a>{% endif %}
         <span>{{ g.user['email'] }}</span> <a href="{{ url_for('auth.logout') }}">Log out</a>
       {% else %}
         <a href="{{ url_for('auth.register') }}">Register</a> <a href="{{ url_for('auth.login') }}">Log in</a>
