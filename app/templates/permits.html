@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}<h1>My permits</h1>
+<table><tr><th>Vehicle</th><th>Zone</th><th>Status</th></tr>{% for p in permits %}<tr><td>{{ p.plate }} {{ p.make }} {{ p.model }}</td><td>{{ p.zone }}</td><td>{{ p.status }}</td></tr>{% endfor %}</table>
+<h2>Apply for a permit</h2><form method="post"><label>Vehicle <select name="vehicle_id" required>{% for v in vehicles %}<option value="{{ v.id }}">{{ v.plate }}</option>{% endfor %}</select></label><label>Zone <select name="zone" required>{% for zone in zones %}<option>{{ zone }}</option>{% endfor %}</select></label><button>Apply</button></form>{% endblock %}

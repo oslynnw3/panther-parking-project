@@ -78,3 +78,6 @@ Read `docs/architecture.md` before adding code. The starter has two worked examp
 
 The official tutorial builds an app with the same structure as this one in about two hours:
 https://flask.palletsprojects.com/en/stable/tutorial/
+
+## Local setup and feature guide
+See [START-HERE](docs/START-HERE.md) and [acceptance criteria](docs/acceptance-criteria.md).

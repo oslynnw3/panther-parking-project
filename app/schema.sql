@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS permit;
+DROP TABLE IF EXISTS vehicle;
 DROP TABLE IF EXISTS lot;
 DROP TABLE IF EXISTS user;
 
@@ -21,3 +23,12 @@ INSERT INTO lot (name, zone, capacity, occupied) VALUES
     ('Lot 1 - Memorial Student Center', 'Student', 220, 40),
     ('Lot 7 - Harrington Science',      'Student', 150, 120),
     ('Lot 12 - Admin Building',         'Faculty/Staff', 80, 80);
+
+CREATE TABLE vehicle (
+ id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id),
+ plate TEXT NOT NULL UNIQUE, make TEXT NOT NULL, model TEXT NOT NULL, color TEXT NOT NULL
+);
+CREATE TABLE permit (
+ id INTEGER PRIMARY KEY, vehicle_id INTEGER NOT NULL REFERENCES vehicle(id),
+ zone TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected'))
+);

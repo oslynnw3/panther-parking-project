@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<h1>My vehicles</h1><table><tr><th>Plate</th><th>Make</th><th>Model</th><th>Color</th></tr>{% for v in vehicles %}<tr><td>{{ v.plate }}</td><td>{{ v.make }}</td><td>{{ v.model }}</td><td>{{ v.color }}</td></tr>{% endfor %}</table>
+<h2>Register a vehicle</h2><form method="post">{% for field in ['plate','make','model','color'] %}<label>{{ field|capitalize }}<br><input name="{{ field }}" required></label>{% endfor %}<button>Register vehicle</button></form>{% endblock %}
